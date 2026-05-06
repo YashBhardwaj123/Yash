@@ -1,0 +1,1513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Yash Bhardwaj — Job Application Cheatsheet</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --bg: #08080e;
+  --bg2: #0f0f18;
+  --bg3: #15151f;
+  --bg4: #1c1c28;
+  --border: #2a2a3a;
+  --accent: #f59e0b;
+  --accent2: #fbbf24;
+  --accent-dim: rgba(245,158,11,0.12);
+  --accent-dim2: rgba(245,158,11,0.06);
+  --green: #10b981;
+  --green-dim: rgba(16,185,129,0.12);
+  --blue: #60a5fa;
+  --blue-dim: rgba(96,165,250,0.1);
+  --purple: #a78bfa;
+  --red: #f87171;
+  --text: #e2e8f0;
+  --text2: #94a3b8;
+  --text3: #64748b;
+  --mono: 'JetBrains Mono', monospace;
+  --sans: 'Syne', sans-serif;
+  --radius: 10px;
+  --sidebar-w: 220px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ── TOAST ── */
+#toast {
+  position: fixed; bottom: 32px; right: 32px; z-index: 9999;
+  background: var(--green); color: #fff;
+  font-family: var(--mono); font-size: 12px; font-weight: 500;
+  padding: 10px 18px; border-radius: 6px;
+  box-shadow: 0 4px 24px rgba(16,185,129,0.4);
+  opacity: 0; transform: translateY(10px);
+  transition: all 0.25s ease; pointer-events: none;
+}
+#toast.show { opacity: 1; transform: translateY(0); }
+
+/* ── LAYOUT ── */
+.layout { display: flex; min-height: 100vh; }
+
+/* ── SIDEBAR ── */
+aside {
+  width: var(--sidebar-w);
+  position: fixed; top: 0; left: 0; bottom: 0;
+  background: var(--bg2);
+  border-right: 1px solid var(--border);
+  display: flex; flex-direction: column;
+  padding: 28px 0;
+  overflow-y: auto;
+  z-index: 100;
+}
+.sidebar-brand {
+  padding: 0 20px 24px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 16px;
+}
+.sidebar-brand .name {
+  font-family: var(--sans);
+  font-size: 16px; font-weight: 800;
+  color: var(--accent);
+  letter-spacing: -0.3px;
+}
+.sidebar-brand .subtitle {
+  font-size: 10px; color: var(--text3);
+  font-family: var(--mono);
+  margin-top: 3px; text-transform: uppercase; letter-spacing: 1px;
+}
+nav a {
+  display: flex; align-items: center; gap: 10px;
+  padding: 9px 20px;
+  color: var(--text3);
+  text-decoration: none;
+  font-size: 11px; font-family: var(--mono);
+  letter-spacing: 0.3px;
+  transition: all 0.15s ease;
+  border-left: 2px solid transparent;
+}
+nav a:hover { color: var(--text); background: var(--accent-dim2); }
+nav a.active { color: var(--accent); border-left-color: var(--accent); background: var(--accent-dim2); }
+nav .nav-icon { font-size: 13px; opacity: 0.8; }
+nav .section-label {
+  padding: 18px 20px 6px;
+  font-size: 9px; color: var(--text3);
+  text-transform: uppercase; letter-spacing: 1.5px;
+  font-family: var(--mono);
+}
+
+/* ── MAIN ── */
+main {
+  margin-left: var(--sidebar-w);
+  flex: 1;
+  padding: 40px 48px 80px;
+  max-width: calc(100vw - var(--sidebar-w));
+}
+
+/* ── HEADER ── */
+.page-header {
+  margin-bottom: 40px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: flex-end; justify-content: space-between;
+}
+.page-header-left .greeting {
+  font-size: 11px; color: var(--accent); font-family: var(--mono);
+  letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px;
+}
+.page-header-left h1 {
+  font-family: var(--sans); font-size: 38px; font-weight: 800;
+  color: var(--text); letter-spacing: -1px; line-height: 1;
+}
+.page-header-left .tagline {
+  font-size: 12px; color: var(--text2); margin-top: 8px;
+}
+.header-stats { display: flex; gap: 20px; }
+.stat {
+  text-align: center;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 18px;
+}
+.stat .val { font-size: 20px; font-weight: 700; color: var(--accent); font-family: var(--sans); }
+.stat .lbl { font-size: 10px; color: var(--text3); text-transform: uppercase; letter-spacing: 1px; margin-top: 2px; }
+
+/* ── SECTION ── */
+.section { margin-bottom: 52px; }
+.section-title {
+  font-family: var(--sans);
+  font-size: 13px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 2px;
+  color: var(--accent);
+  margin-bottom: 18px;
+  display: flex; align-items: center; gap: 10px;
+}
+.section-title::after {
+  content: ''; flex: 1; height: 1px; background: var(--border);
+}
+
+/* ── CARD ── */
+.card {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  margin-bottom: 12px;
+  transition: border-color 0.2s ease;
+}
+.card:hover { border-color: var(--accent); }
+
+/* ── COPY ROW ── */
+.row {
+  display: flex; align-items: baseline;
+  gap: 12px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--bg4);
+}
+.row:last-child { border-bottom: none; }
+.row-label {
+  font-size: 10px; color: var(--text3);
+  text-transform: uppercase; letter-spacing: 1px;
+  min-width: 140px; flex-shrink: 0;
+}
+.row-value {
+  color: var(--text); font-size: 13px; flex: 1;
+  word-break: break-all;
+}
+.row-value.accent { color: var(--accent); }
+.copy-btn {
+  background: transparent; border: 1px solid var(--border);
+  color: var(--text3); cursor: pointer;
+  font-family: var(--mono); font-size: 10px;
+  padding: 3px 9px; border-radius: 4px;
+  transition: all 0.15s; flex-shrink: 0;
+  letter-spacing: 0.5px;
+}
+.copy-btn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-dim); }
+.copy-btn.copied { border-color: var(--green); color: var(--green); background: var(--green-dim); }
+
+/* ── LINK ROW ── */
+.link-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.link-card {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 10px;
+  transition: all 0.15s;
+}
+.link-card:hover { border-color: var(--accent); background: var(--accent-dim2); }
+.link-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.link-icon { font-size: 18px; flex-shrink: 0; }
+.link-name { font-size: 11px; color: var(--text3); text-transform: uppercase; letter-spacing: 1px; }
+.link-url { font-size: 11px; color: var(--blue); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 200px; }
+.link-actions { display: flex; gap: 6px; flex-shrink: 0; }
+.link-actions a, .link-actions button {
+  font-family: var(--mono); font-size: 10px;
+  padding: 4px 10px; border-radius: 4px;
+  text-decoration: none; border: 1px solid var(--border);
+  cursor: pointer; transition: all 0.15s;
+  background: transparent;
+}
+.link-actions a { color: var(--blue); border-color: var(--blue-dim); }
+.link-actions a:hover { background: var(--blue-dim); }
+.link-actions button { color: var(--text3); }
+.link-actions button:hover { color: var(--accent); border-color: var(--accent); background: var(--accent-dim); }
+
+/* ── PLACEHOLDER ── */
+.placeholder {
+  background: rgba(245,158,11,0.05);
+  border: 1px dashed var(--accent);
+  border-radius: 4px;
+  padding: 2px 10px;
+  color: var(--accent);
+  font-size: 11px;
+  font-style: italic;
+}
+
+/* ── SKILLS ── */
+.skill-group { margin-bottom: 14px; }
+.skill-group-label {
+  font-size: 10px; color: var(--text3);
+  text-transform: uppercase; letter-spacing: 1.5px;
+  margin-bottom: 8px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.skill-tags { display: flex; flex-wrap: wrap; gap: 7px; }
+.tag {
+  background: var(--bg4); border: 1px solid var(--border);
+  color: var(--text2); font-size: 11px;
+  padding: 4px 11px; border-radius: 20px;
+  cursor: pointer; transition: all 0.15s;
+  font-family: var(--mono);
+}
+.tag:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-dim); }
+.tag.primary { border-color: rgba(96,165,250,0.3); color: var(--blue); background: var(--blue-dim); }
+.tag.highlight { border-color: rgba(245,158,11,0.3); color: var(--accent); background: var(--accent-dim); }
+
+/* ── ACHIEVEMENT ── */
+.achievement {
+  display: flex; align-items: flex-start; gap: 14px;
+  padding: 12px 16px;
+  background: var(--bg3); border: 1px solid var(--border);
+  border-radius: var(--radius); margin-bottom: 8px;
+  transition: border-color 0.15s;
+}
+.achievement:hover { border-color: var(--accent); }
+.ach-icon { font-size: 20px; flex-shrink: 0; margin-top: 2px; }
+.ach-title { font-size: 13px; color: var(--text); font-weight: 500; }
+.ach-desc { font-size: 11px; color: var(--text2); margin-top: 3px; }
+
+/* ── ESSAY CARDS ── */
+.essay-card {
+  background: var(--bg3); border: 1px solid var(--border);
+  border-radius: var(--radius); margin-bottom: 12px;
+  overflow: hidden;
+}
+.essay-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 18px; cursor: pointer;
+  transition: background 0.15s;
+  user-select: none;
+}
+.essay-header:hover { background: var(--accent-dim2); }
+.essay-q { font-size: 12px; color: var(--text); font-weight: 500; }
+.essay-tag {
+  font-size: 9px; padding: 2px 8px; border-radius: 20px;
+  font-family: var(--mono); text-transform: uppercase; letter-spacing: 1px;
+  margin-left: auto; margin-right: 12px;
+}
+.essay-tag.personal { background: var(--blue-dim); color: var(--blue); border: 1px solid rgba(96,165,250,0.2); }
+.essay-tag.project  { background: var(--green-dim); color: var(--green); border: 1px solid rgba(16,185,129,0.2); }
+.essay-tag.company  { background: var(--accent-dim); color: var(--accent); border: 1px solid rgba(245,158,11,0.2); }
+.essay-tag.hr       { background: rgba(167,139,250,0.1); color: var(--purple); border: 1px solid rgba(167,139,250,0.2); }
+.essay-chevron { font-size: 12px; color: var(--text3); transition: transform 0.2s; }
+.essay-card.open .essay-chevron { transform: rotate(180deg); }
+.essay-body {
+  display: none; padding: 0 18px 18px;
+  border-top: 1px solid var(--border);
+}
+.essay-card.open .essay-body { display: block; padding-top: 16px; }
+.essay-text {
+  font-size: 12px; color: var(--text2); line-height: 1.8;
+  white-space: pre-wrap;
+}
+.essay-actions { display: flex; gap: 8px; margin-top: 12px; }
+.essay-copy-btn {
+  background: transparent; border: 1px solid var(--border);
+  color: var(--text3); cursor: pointer;
+  font-family: var(--mono); font-size: 10px;
+  padding: 5px 14px; border-radius: 5px;
+  transition: all 0.15s;
+}
+.essay-copy-btn:hover { border-color: var(--green); color: var(--green); background: var(--green-dim); }
+
+/* ── PROJECT CARD ── */
+.project-card {
+  background: var(--bg3); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 18px 20px;
+  margin-bottom: 12px; transition: border-color 0.15s;
+}
+.project-card:hover { border-color: var(--blue); }
+.project-top { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 10px; }
+.project-name { font-family: var(--sans); font-size: 15px; font-weight: 700; color: var(--text); }
+.project-links { display: flex; gap: 8px; }
+.project-links a {
+  font-size: 10px; font-family: var(--mono);
+  padding: 4px 10px; border-radius: 4px;
+  text-decoration: none; border: 1px solid;
+  transition: all 0.15s;
+}
+.project-links a.gh { color: var(--text2); border-color: var(--border); }
+.project-links a.gh:hover { color: var(--text); border-color: var(--text2); }
+.project-links a.live { color: var(--green); border-color: rgba(16,185,129,0.3); }
+.project-links a.live:hover { background: var(--green-dim); }
+.project-stack { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.project-stack .tag { font-size: 10px; padding: 2px 8px; }
+.project-bullets { list-style: none; }
+.project-bullets li {
+  font-size: 12px; color: var(--text2); padding: 4px 0;
+  padding-left: 14px; position: relative; line-height: 1.6;
+}
+.project-bullets li::before { content: '›'; position: absolute; left: 0; color: var(--accent); }
+.project-metric { color: var(--green); font-weight: 500; }
+
+/* ── EXPERIENCE CARD ── */
+.exp-card {
+  background: var(--bg3); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 18px 20px;
+  margin-bottom: 12px;
+}
+.exp-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
+.exp-company { font-family: var(--sans); font-size: 16px; font-weight: 700; color: var(--text); }
+.exp-role { font-size: 12px; color: var(--accent); margin-top: 2px; }
+.exp-meta { text-align: right; }
+.exp-duration { font-size: 11px; color: var(--text3); }
+.exp-location { font-size: 11px; color: var(--text3); }
+
+/* ── EDUCATION CARD ── */
+.edu-card {
+  background: var(--bg3); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 16px 20px;
+  margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center;
+}
+.edu-left .inst { font-size: 13px; font-weight: 600; color: var(--text); }
+.edu-left .deg  { font-size: 11px; color: var(--text2); margin-top: 3px; }
+.edu-left .board { font-size: 10px; color: var(--text3); margin-top: 2px; }
+.edu-right { text-align: right; }
+.edu-right .score { font-family: var(--sans); font-size: 20px; font-weight: 800; color: var(--accent); }
+.edu-right .yr { font-size: 10px; color: var(--text3); margin-top: 2px; }
+
+/* ── CHECKLIST ── */
+.checklist-item {
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 10px 14px;
+  background: var(--bg3); border: 1px solid var(--border);
+  border-radius: 6px; margin-bottom: 7px;
+}
+.checklist-item .icon { font-size: 14px; margin-top: 1px; }
+.checklist-item .text { font-size: 12px; color: var(--text2); }
+.checklist-item .text strong { color: var(--text); }
+
+/* ── SEARCH ── */
+.search-wrap {
+  position: sticky; top: 0; z-index: 50;
+  background: var(--bg); padding: 16px 0;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--border);
+}
+.search-input {
+  width: 100%; background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 8px; padding: 10px 16px;
+  color: var(--text); font-family: var(--mono); font-size: 13px;
+  outline: none; transition: border-color 0.15s;
+}
+.search-input:focus { border-color: var(--accent); }
+.search-input::placeholder { color: var(--text3); }
+
+/* ── BADGE ── */
+.badge {
+  font-size: 10px; padding: 2px 8px; border-radius: 20px;
+  font-family: var(--mono);
+}
+.badge.green { background: var(--green-dim); color: var(--green); border: 1px solid rgba(16,185,129,0.2); }
+.badge.amber { background: var(--accent-dim); color: var(--accent); border: 1px solid rgba(245,158,11,0.2); }
+.badge.blue  { background: var(--blue-dim);  color: var(--blue);  border: 1px solid rgba(96,165,250,0.2); }
+
+/* ── COPY ALL ── */
+.copy-all-btn {
+  background: transparent; border: 1px solid var(--border);
+  color: var(--text3); cursor: pointer;
+  font-family: var(--mono); font-size: 10px;
+  padding: 4px 12px; border-radius: 4px;
+  transition: all 0.15s; text-transform: uppercase; letter-spacing: 1px;
+}
+.copy-all-btn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-dim); }
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text3); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+  aside { display: none; }
+  main { margin-left: 0; padding: 24px 20px 60px; max-width: 100vw; }
+  .link-grid { grid-template-columns: 1fr; }
+  .page-header { flex-direction: column; gap: 20px; align-items: flex-start; }
+}
+</style>
+</head>
+<body>
+
+<div id="toast">✓ Copied to clipboard</div>
+
+<div class="layout">
+
+<!-- ── SIDEBAR ── -->
+<aside>
+  <div class="sidebar-brand">
+    <div class="name">Yash Bhardwaj</div>
+    <div class="subtitle">Job App Cheatsheet</div>
+  </div>
+  <nav>
+    <div class="section-label">Info</div>
+    <a href="#personal" class="nav-link"><span class="nav-icon">👤</span> Personal</a>
+    <a href="#links" class="nav-link"><span class="nav-icon">🔗</span> Profile Links</a>
+    <a href="#education" class="nav-link"><span class="nav-icon">🎓</span> Education</a>
+    <div class="section-label">Experience</div>
+    <a href="#work" class="nav-link"><span class="nav-icon">💼</span> Work Exp</a>
+    <a href="#projects" class="nav-link"><span class="nav-icon">🚀</span> Projects</a>
+    <a href="#skills" class="nav-link"><span class="nav-icon">⚙️</span> Skills</a>
+    <a href="#achievements" class="nav-link"><span class="nav-icon">🏆</span> Achievements</a>
+    <div class="section-label">Essays</div>
+    <a href="#essays" class="nav-link"><span class="nav-icon">✍️</span> Essay Answers</a>
+    <a href="#checklist" class="nav-link"><span class="nav-icon">📋</span> Manual Fields</a>
+  </nav>
+</aside>
+
+<!-- ── MAIN ── -->
+<main>
+
+  <!-- Search -->
+  <div class="search-wrap">
+    <input class="search-input" id="searchInput" type="text" placeholder="🔍  Search anything — skills, links, answers..." oninput="handleSearch(this.value)"/>
+  </div>
+
+  <!-- Header -->
+  <div class="page-header">
+    <div class="page-header-left">
+      <div class="greeting">⚡ Application Cheatsheet</div>
+      <h1>Yash Bhardwaj</h1>
+      <div class="tagline">Full Stack Dev · React / Node.js / TypeScript · B.Tech ECE @ IIIT Bhopal '26</div>
+    </div>
+    <div class="header-stats">
+      <div class="stat"><div class="val">4★</div><div class="lbl">CodeChef</div></div>
+      <div class="stat"><div class="val">300+</div><div class="lbl">LeetCode</div></div>
+      <div class="stat"><div class="val">40%</div><div class="lbl">Review Speed ↑</div></div>
+    </div>
+  </div>
+
+  <!-- ────────────────────────────── PERSONAL INFO ─── -->
+  <section class="section" id="personal">
+    <div class="section-title">👤 Personal Information</div>
+    <div class="card">
+      <div class="row">
+        <span class="row-label">Full Name</span>
+        <span class="row-value">Yash Bhardwaj</span>
+        <button class="copy-btn" onclick="copyText('Yash Bhardwaj', this)">copy</button>
+      </div>
+      <div class="row">
+        <span class="row-label">First Name</span>
+        <span class="row-value">Yash</span>
+        <button class="copy-btn" onclick="copyText('Yash', this)">copy</button>
+      </div>
+      <div class="row">
+        <span class="row-label">Last Name</span>
+        <span class="row-value">Bhardwaj</span>
+        <button class="copy-btn" onclick="copyText('Bhardwaj', this)">copy</button>
+      </div>
+      <div class="row">
+        <span class="row-label">Email</span>
+        <span class="row-value accent">yashbhxrdwaj@gmail.com</span>
+        <button class="copy-btn" onclick="copyText('yashbhxrdwaj@gmail.com', this)">copy</button>
+      </div>
+      <div class="row">
+        <span class="row-label">Phone</span>
+        <span class="row-value">+91 8000411571</span>
+        <button class="copy-btn" onclick="copyText('+918000411571', this)">copy</button>
+      </div>
+      <div class="row">
+        <span class="row-label">Phone (no country code)</span>
+        <span class="row-value">8000411571</span>
+        <button class="copy-btn" onclick="copyText('8000411571', this)">copy</button>
+      </div>
+      <div class="row">
+        <span class="row-label">Date of Birth</span>
+        <span class="row-value">24/03/2004</span>
+        <button class="copy-btn" onclick="copyText('24/03/2004', this)">copy</button>
+      </div>
+      <div class="row">
+        <span class="row-label">DOB (DD-MM-YYYY)</span>
+        <span class="row-value">24-03-2004</span>
+        <button class="copy-btn" onclick="copyText('24-03-2004', this)">copy</button>
+      </div>
+      <div class="row">
+        <span class="row-label">DOB (YYYY-MM-DD)</span>
+        <span class="row-value">2004-03-24</span>
+        <button class="copy-btn" onclick="copyText('2004-03-24', this)">copy</button>
+      </div>
+      <div class="row">
+        <span class="row-label">Age</span>
+        <span class="row-value" id="ageDisplay">—</span>
+        <button class="copy-btn" id="ageCopyBtn" onclick="copyAge()">copy</button>
+      </div>
+      <div class="row">
+        <span class="row-label">Gender</span>
+        <span class="row-value"><span class="placeholder">⚠ Fill manually</span></span>
+      </div>
+      <div class="row">
+        <span class="row-label">Nationality</span>
+        <span class="row-value">Indian</span>
+        <button class="copy-btn" onclick="copyText('Indian', this)">copy</button>
+      </div>
+      <div class="row">
+        <span class="row-label">City</span>
+        <span class="row-value">Bhopal</span>
+        <button class="copy-btn" onclick="copyText('Bhopal', this)">copy</button>
+      </div>
+      <div class="row">
+        <span class="row-label">State</span>
+        <span class="row-value">Madhya Pradesh</span>
+        <button class="copy-btn" onclick="copyText('Madhya Pradesh', this)">copy</button>
+      </div>
+      <div class="row">
+        <span class="row-label">PIN Code</span>
+        <span class="row-value">462003</span>
+        <button class="copy-btn" onclick="copyText('462003', this)">copy</button>
+      </div>
+      <div class="row">
+        <span class="row-label">Full Address</span>
+        <span class="row-value">Bhopal, Madhya Pradesh – 462003</span>
+        <button class="copy-btn" onclick="copyText('Bhopal, Madhya Pradesh – 462003', this)">copy</button>
+      </div>
+      <div class="row">
+        <span class="row-label">Country</span>
+        <span class="row-value">India</span>
+        <button class="copy-btn" onclick="copyText('India', this)">copy</button>
+      </div>
+      <div class="row">
+        <span class="row-label">Languages Known</span>
+        <span class="row-value">English, Hindi</span>
+        <button class="copy-btn" onclick="copyText('English, Hindi', this)">copy</button>
+      </div>
+      <div class="row">
+        <span class="row-label">Availability / Notice</span>
+        <span class="row-value">Immediately Available</span>
+        <button class="copy-btn" onclick="copyText('Immediately Available', this)">copy</button>
+      </div>
+      <div class="row">
+        <span class="row-label">Work Auth (India)</span>
+        <span class="row-value">Indian Citizen — No Visa Required</span>
+        <button class="copy-btn" onclick="copyText('Indian Citizen — No Visa Required', this)">copy</button>
+      </div>
+      <div class="row">
+        <span class="row-label">Expected Stipend</span>
+        <span class="row-value"><span class="placeholder">⚠ Add your expected stipend</span></span>
+      </div>
+      <div class="row">
+        <span class="row-label">Expected CTC (SDE-1)</span>
+        <span class="row-value"><span class="placeholder">⚠ Add your expected CTC</span></span>
+      </div>
+      <div class="row">
+        <span class="row-label">Current CTC</span>
+        <span class="row-value">Fresher / Not Applicable</span>
+        <button class="copy-btn" onclick="copyText('Fresher / Not Applicable', this)">copy</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ────────────────────────────── PROFILE LINKS ─── -->
+  <section class="section" id="links">
+    <div class="section-title">🔗 Profile Links</div>
+    <div class="link-grid">
+
+      <div class="link-card">
+        <div class="link-left">
+          <span class="link-icon">💼</span>
+          <div>
+            <div class="link-name">LinkedIn</div>
+            <div class="link-url">linkedin.com/in/yashbhxrdwaj</div>
+          </div>
+        </div>
+        <div class="link-actions">
+          <a href="https://www.linkedin.com/in/yashbhxrdwaj/" target="_blank">open</a>
+          <button onclick="copyText('https://www.linkedin.com/in/yashbhxrdwaj/', this)">copy</button>
+        </div>
+      </div>
+
+      <div class="link-card">
+        <div class="link-left">
+          <span class="link-icon">🐙</span>
+          <div>
+            <div class="link-name">GitHub</div>
+            <div class="link-url">github.com/YashBhardwaj123</div>
+          </div>
+        </div>
+        <div class="link-actions">
+          <a href="https://github.com/YashBhardwaj123" target="_blank">open</a>
+          <button onclick="copyText('https://github.com/YashBhardwaj123', this)">copy</button>
+        </div>
+      </div>
+
+      <div class="link-card">
+        <div class="link-left">
+          <span class="link-icon">👨‍🍳</span>
+          <div>
+            <div class="link-name">CodeChef</div>
+            <div class="link-url">codechef.com/users/yashbhxrdwaj</div>
+          </div>
+        </div>
+        <div class="link-actions">
+          <a href="https://www.codechef.com/users/yashbhxrdwaj" target="_blank">open</a>
+          <button onclick="copyText('https://www.codechef.com/users/yashbhxrdwaj', this)">copy</button>
+        </div>
+      </div>
+
+      <div class="link-card">
+        <div class="link-left">
+          <span class="link-icon">📊</span>
+          <div>
+            <div class="link-name">Codolio</div>
+            <div class="link-url">codolio.com/profile/yashbhxrdwaj</div>
+          </div>
+        </div>
+        <div class="link-actions">
+          <a href="https://codolio.com/profile/yashbhxrdwaj" target="_blank">open</a>
+          <button onclick="copyText('https://codolio.com/profile/yashbhxrdwaj', this)">copy</button>
+        </div>
+      </div>
+
+      <div class="link-card">
+        <div class="link-left">
+          <span class="link-icon">📄</span>
+          <div>
+            <div class="link-name">Resume (Google Drive)</div>
+            <div class="link-url">drive.google.com/file/d/1NArzOtJ…</div>
+          </div>
+        </div>
+        <div class="link-actions">
+          <a href="https://drive.google.com/file/d/1NArzOtJnWsCZ2exz50iESCDXTD3gmXEO/view?usp=sharing" target="_blank">open</a>
+          <button onclick="copyText('https://drive.google.com/file/d/1NArzOtJnWsCZ2exz50iESCDXTD3gmXEO/view?usp=sharing', this)">copy</button>
+        </div>
+      </div>
+
+      <div class="link-card" style="opacity:0.5;">
+        <div class="link-left">
+          <span class="link-icon">🧩</span>
+          <div>
+            <div class="link-name">LeetCode</div>
+            <div class="link-url" style="color:var(--accent);font-style:italic">⚠ Add your LeetCode URL</div>
+          </div>
+        </div>
+        <div class="link-actions">
+          <button onclick="alert('Add your LeetCode URL in the HTML file')">+ add</button>
+        </div>
+      </div>
+
+      <div class="link-card" style="opacity:0.5;">
+        <div class="link-left">
+          <span class="link-icon">🌐</span>
+          <div>
+            <div class="link-name">Portfolio</div>
+            <div class="link-url" style="color:var(--accent);font-style:italic">⚠ Add your portfolio URL</div>
+          </div>
+        </div>
+        <div class="link-actions">
+          <button onclick="alert('Add your portfolio URL in the HTML file')">+ add</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ────────────────────────────── EDUCATION ─── -->
+  <section class="section" id="education">
+    <div class="section-title">🎓 Education</div>
+
+    <div class="edu-card">
+      <div class="edu-left">
+        <div class="inst">Indian Institute of Information Technology, Bhopal</div>
+        <div class="deg">B.Tech — Electronics and Communication Engineering</div>
+        <div class="board">Nov 2022 – Jun 2026 &nbsp;·&nbsp; Bhopal, MP</div>
+      </div>
+      <div class="edu-right">
+        <div class="score"><span class="placeholder" style="font-size:16px">CGPA?</span></div>
+        <div class="yr">2022 – 2026</div>
+      </div>
+    </div>
+
+    <div class="edu-card">
+      <div class="edu-left">
+        <div class="inst"><span class="placeholder">⚠ Add 12th School Name</span></div>
+        <div class="deg">Class XII — PCM</div>
+        <div class="board">CBSE Board &nbsp;·&nbsp; <span class="placeholder" style="font-size:11px">⚠ Add passing year</span></div>
+      </div>
+      <div class="edu-right">
+        <div class="score">92%</div>
+        <div class="yr">CBSE</div>
+      </div>
+    </div>
+
+    <div class="edu-card">
+      <div class="edu-left">
+        <div class="inst"><span class="placeholder">⚠ Add 10th School Name</span></div>
+        <div class="deg">Class X</div>
+        <div class="board">RBSE Board &nbsp;·&nbsp; <span class="placeholder" style="font-size:11px">⚠ Add passing year</span></div>
+      </div>
+      <div class="edu-right">
+        <div class="score">94.18%</div>
+        <div class="yr">RBSE</div>
+      </div>
+    </div>
+
+    <!-- Quick copy education facts -->
+    <div class="card" style="margin-top:14px">
+      <div class="row">
+        <span class="row-label">College (short)</span>
+        <span class="row-value">IIIT Bhopal</span>
+        <button class="copy-btn" onclick="copyText('IIIT Bhopal', this)">copy</button>
+      </div>
+      <div class="row">
+        <span class="row-label">College (full)</span>
+        <span class="row-value">Indian Institute of Information Technology, Bhopal</span>
+        <button class="copy-btn" onclick="copyText('Indian Institute of Information Technology, Bhopal', this)">copy</button>
+      </div>
+      <div class="row">
+        <span class="row-label">Degree</span>
+        <span class="row-value">Bachelor of Technology (B.Tech)</span>
+        <button class="copy-btn" onclick="copyText('Bachelor of Technology (B.Tech)', this)">copy</button>
+      </div>
+      <div class="row">
+        <span class="row-label">Branch / Major</span>
+        <span class="row-value">Electronics and Communication Engineering</span>
+        <button class="copy-btn" onclick="copyText('Electronics and Communication Engineering', this)">copy</button>
+      </div>
+      <div class="row">
+        <span class="row-label">Graduation Year</span>
+        <span class="row-value">2026</span>
+        <button class="copy-btn" onclick="copyText('2026', this)">copy</button>
+      </div>
+      <div class="row">
+        <span class="row-label">Enrollment Year</span>
+        <span class="row-value">2022</span>
+        <button class="copy-btn" onclick="copyText('2022', this)">copy</button>
+      </div>
+      <div class="row">
+        <span class="row-label">CGPA</span>
+        <span class="row-value"><span class="placeholder">⚠ Add your CGPA</span></span>
+      </div>
+      <div class="row">
+        <span class="row-label">12th Score</span>
+        <span class="row-value">92% — CBSE</span>
+        <button class="copy-btn" onclick="copyText('92', this)">copy %</button>
+      </div>
+      <div class="row">
+        <span class="row-label">10th Score</span>
+        <span class="row-value">94.18% — RBSE</span>
+        <button class="copy-btn" onclick="copyText('94.18', this)">copy %</button>
+      </div>
+      <div class="row">
+        <span class="row-label">Relevant Coursework</span>
+        <span class="row-value">Data Structures & Algorithms, DBMS, Computer Networks, Operating Systems</span>
+        <button class="copy-btn" onclick="copyText('Data Structures & Algorithms, DBMS, Computer Networks, Operating Systems', this)">copy</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ────────────────────────────── WORK EXPERIENCE ─── -->
+  <section class="section" id="work">
+    <div class="section-title">💼 Work Experience</div>
+
+    <div class="exp-card">
+      <div class="exp-top">
+        <div>
+          <div class="exp-company">MakeInBharat</div>
+          <div class="exp-role">Full Stack Freelancer</div>
+        </div>
+        <div class="exp-meta">
+          <div class="exp-duration">Jul 2025 – Aug 2025 (2 months)</div>
+          <div class="exp-location">Remote</div>
+        </div>
+      </div>
+      <ul class="project-bullets">
+        <li>Delivered <span class="project-metric">5+ production-ready</span> frontend modules (brand listings, reviews, bookmarking) using React, Vite, and CSS Modules, accelerating feature delivery by <span class="project-metric">20%</span>.</li>
+        <li>Slashed page load time by <span class="project-metric">25%</span> by reconfiguring Vite bundle splitting and implementing lazy loading, improving Core Web Vitals (LCP) scores.</li>
+        <li>Implemented OTP-based authentication with JWT-secured route guards — zero unauthorized access incidents in production.</li>
+        <li>Eliminated <span class="project-metric">30% of redundant re-renders</span> by refactoring to React Hooks (useState, useEffect, useMemo).</li>
+      </ul>
+    </div>
+
+    <div class="card" style="margin-top:10px">
+      <div class="row">
+        <span class="row-label">Company</span>
+        <span class="row-value">MakeInBharat</span>
+        <button class="copy-btn" onclick="copyText('MakeInBharat', this)">copy</button>
+      </div>
+      <div class="row">
+        <span class="row-label">Role Title</span>
+        <span class="row-value">Full Stack Freelancer</span>
+        <button class="copy-btn" onclick="copyText('Full Stack Freelancer', this)">copy</button>
+      </div>
+      <div class="row">
+        <span class="row-label">Employment Type</span>
+        <span class="row-value">Freelance / Contract</span>
+        <button class="copy-btn" onclick="copyText('Freelance / Contract', this)">copy</button>
+      </div>
+      <div class="row">
+        <span class="row-label">Start Date</span>
+        <span class="row-value">July 2025</span>
+        <button class="copy-btn" onclick="copyText('July 2025', this)">copy</button>
+      </div>
+      <div class="row">
+        <span class="row-label">End Date</span>
+        <span class="row-value">August 2025</span>
+        <button class="copy-btn" onclick="copyText('August 2025', this)">copy</button>
+      </div>
+      <div class="row">
+        <span class="row-label">Duration</span>
+        <span class="row-value">2 months</span>
+        <button class="copy-btn" onclick="copyText('2 months', this)">copy</button>
+      </div>
+      <div class="row">
+        <span class="row-label">Work Mode</span>
+        <span class="row-value">Remote</span>
+        <button class="copy-btn" onclick="copyText('Remote', this)">copy</button>
+      </div>
+      <div class="row">
+        <span class="row-label">Tech Used</span>
+        <span class="row-value">React, Vite, CSS Modules, JWT, OTP Authentication</span>
+        <button class="copy-btn" onclick="copyText('React, Vite, CSS Modules, JWT, OTP Authentication', this)">copy</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ────────────────────────────── PROJECTS ─── -->
+  <section class="section" id="projects">
+    <div class="section-title">🚀 Projects</div>
+
+    <!-- AI Code Reviewer -->
+    <div class="project-card">
+      <div class="project-top">
+        <div>
+          <div class="project-name">AI Code Reviewer</div>
+        </div>
+        <div class="project-links">
+          <a class="gh" href="https://github.com/YashBhardwaj123" target="_blank">GitHub ↗</a>
+        </div>
+      </div>
+      <div class="project-stack">
+        <span class="tag primary">React</span>
+        <span class="tag primary">Node.js</span>
+        <span class="tag primary">Express.js</span>
+        <span class="tag highlight">Google Gemini API</span>
+        <span class="tag">Prism.js</span>
+      </div>
+      <ul class="project-bullets">
+        <li>AI-powered code review tool integrating Google Gemini API — instant structured feedback on code quality and security, cutting manual review time by <span class="project-metric">40%</span>.</li>
+        <li>Hardened Express.js middleware pipeline for input sanitization and LLM request routing with Prism.js syntax highlighting, reducing bug identification time by <span class="project-metric">30%</span>.</li>
+      </ul>
+    </div>
+
+    <!-- Playlist Watcher -->
+    <div class="project-card">
+      <div class="project-top">
+        <div>
+          <div class="project-name">Playlist Watcher</div>
+        </div>
+        <div class="project-links">
+          <a class="live" href="#" target="_blank">Live ↗</a>
+        </div>
+      </div>
+      <div class="project-stack">
+        <span class="tag primary">React</span>
+        <span class="tag primary">Node.js</span>
+        <span class="tag primary">Express.js</span>
+        <span class="tag primary">MySQL</span>
+        <span class="tag highlight">YouTube Data API v3</span>
+      </div>
+      <ul class="project-bullets">
+        <li>RESTful backend with modular Express.js routers and server-side response cache for YouTube Data API v3 — cutting average API latency by <span class="project-metric">30%</span> and eliminating quota overruns.</li>
+        <li>Boosted database throughput <span class="project-metric">3×</span> via MySQL index optimization and connection pooling, sustaining <span class="project-metric">100+ concurrent users</span> with 99%+ uptime on free-tier cloud.</li>
+      </ul>
+    </div>
+
+    <!-- Sortify -->
+    <div class="project-card">
+      <div class="project-top">
+        <div>
+          <div class="project-name">Sortify — Algorithm Visualizer</div>
+        </div>
+        <div class="project-links">
+          <a class="live" href="#" target="_blank">Live ↗</a>
+        </div>
+      </div>
+      <div class="project-stack">
+        <span class="tag primary">Next.js</span>
+        <span class="tag primary">TypeScript</span>
+        <span class="tag primary">React</span>
+        <span class="tag highlight">Tailwind CSS</span>
+        <span class="tag">Vercel</span>
+      </div>
+      <ul class="project-bullets">
+        <li>Real-time visualization platform for <span class="project-metric">6+ sorting algorithms</span> in strict TypeScript with generics and type guards — zero runtime type errors in production.</li>
+        <li>Optimized async rendering with controlled delay scheduling to maintain <span class="project-metric">60 FPS animations</span>; automated deployment via Vercel CI/CD with GitHub Actions PR previews.</li>
+      </ul>
+    </div>
+
+    <!-- Quick copy project names -->
+    <div class="card" style="margin-top:10px">
+      <div class="row">
+        <span class="row-label">Project 1 Name</span>
+        <span class="row-value">AI Code Reviewer</span>
+        <button class="copy-btn" onclick="copyText('AI Code Reviewer', this)">copy</button>
+      </div>
+      <div class="row">
+        <span class="row-label">Project 2 Name</span>
+        <span class="row-value">Playlist Watcher</span>
+        <button class="copy-btn" onclick="copyText('Playlist Watcher', this)">copy</button>
+      </div>
+      <div class="row">
+        <span class="row-label">Project 3 Name</span>
+        <span class="row-value">Sortify — Algorithm Visualizer</span>
+        <button class="copy-btn" onclick="copyText('Sortify — Algorithm Visualizer', this)">copy</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ────────────────────────────── SKILLS ─── -->
+  <section class="section" id="skills">
+    <div class="section-title">⚙️ Technical Skills</div>
+
+    <div class="card">
+      <div class="skill-group">
+        <div class="skill-group-label">
+          <span>Languages</span>
+          <button class="copy-all-btn" onclick="copyText('C++, JavaScript (ES6+), TypeScript, Python, C', this)">copy all</button>
+        </div>
+        <div class="skill-tags">
+          <span class="tag highlight" onclick="copyText('C++', this)" title="click to copy">C++</span>
+          <span class="tag highlight" onclick="copyText('JavaScript (ES6+)', this)" title="click to copy">JavaScript (ES6+)</span>
+          <span class="tag highlight" onclick="copyText('TypeScript', this)" title="click to copy">TypeScript</span>
+          <span class="tag highlight" onclick="copyText('Python', this)" title="click to copy">Python</span>
+          <span class="tag highlight" onclick="copyText('C', this)" title="click to copy">C</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <div class="skill-group-label">
+          <span>Frontend</span>
+          <button class="copy-all-btn" onclick="copyText('React.js, Next.js, Vite, HTML5, CSS3, Tailwind CSS, DaisyUI, Responsive Design, Core Web Vitals', this)">copy all</button>
+        </div>
+        <div class="skill-tags">
+          <span class="tag primary" onclick="copyText('React.js', this)" title="click to copy">React.js</span>
+          <span class="tag primary" onclick="copyText('Next.js', this)" title="click to copy">Next.js</span>
+          <span class="tag primary" onclick="copyText('Vite', this)" title="click to copy">Vite</span>
+          <span class="tag primary" onclick="copyText('HTML5', this)" title="click to copy">HTML5</span>
+          <span class="tag primary" onclick="copyText('CSS3', this)" title="click to copy">CSS3</span>
+          <span class="tag primary" onclick="copyText('Tailwind CSS', this)" title="click to copy">Tailwind CSS</span>
+          <span class="tag primary" onclick="copyText('DaisyUI', this)" title="click to copy">DaisyUI</span>
+          <span class="tag primary" onclick="copyText('Responsive Design', this)" title="click to copy">Responsive Design</span>
+          <span class="tag primary" onclick="copyText('Core Web Vitals', this)" title="click to copy">Core Web Vitals</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <div class="skill-group-label">
+          <span>Backend</span>
+          <button class="copy-all-btn" onclick="copyText('Node.js, Express.js, REST API Design, JWT Authentication, Middleware Architecture, Caching', this)">copy all</button>
+        </div>
+        <div class="skill-tags">
+          <span class="tag primary" onclick="copyText('Node.js', this)" title="click to copy">Node.js</span>
+          <span class="tag primary" onclick="copyText('Express.js', this)" title="click to copy">Express.js</span>
+          <span class="tag primary" onclick="copyText('REST API Design', this)" title="click to copy">REST API Design</span>
+          <span class="tag primary" onclick="copyText('JWT Authentication', this)" title="click to copy">JWT Authentication</span>
+          <span class="tag primary" onclick="copyText('Middleware Architecture', this)" title="click to copy">Middleware Architecture</span>
+          <span class="tag primary" onclick="copyText('Caching', this)" title="click to copy">Caching</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <div class="skill-group-label">
+          <span>Databases</span>
+          <button class="copy-all-btn" onclick="copyText('MySQL, MongoDB, Schema Design, Query Optimization, Indexing, Connection Pooling', this)">copy all</button>
+        </div>
+        <div class="skill-tags">
+          <span class="tag" onclick="copyText('MySQL', this)" title="click to copy">MySQL</span>
+          <span class="tag" onclick="copyText('MongoDB', this)" title="click to copy">MongoDB</span>
+          <span class="tag" onclick="copyText('Schema Design', this)" title="click to copy">Schema Design</span>
+          <span class="tag" onclick="copyText('Query Optimization', this)" title="click to copy">Query Optimization</span>
+          <span class="tag" onclick="copyText('Indexing', this)" title="click to copy">Indexing</span>
+          <span class="tag" onclick="copyText('Connection Pooling', this)" title="click to copy">Connection Pooling</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <div class="skill-group-label">
+          <span>Tools & Platforms</span>
+          <button class="copy-all-btn" onclick="copyText('Git, GitHub, Postman, VS Code, Vercel, Render, CI/CD, GitHub Actions', this)">copy all</button>
+        </div>
+        <div class="skill-tags">
+          <span class="tag" onclick="copyText('Git', this)" title="click to copy">Git</span>
+          <span class="tag" onclick="copyText('GitHub', this)" title="click to copy">GitHub</span>
+          <span class="tag" onclick="copyText('Postman', this)" title="click to copy">Postman</span>
+          <span class="tag" onclick="copyText('VS Code', this)" title="click to copy">VS Code</span>
+          <span class="tag" onclick="copyText('Vercel', this)" title="click to copy">Vercel</span>
+          <span class="tag" onclick="copyText('Render', this)" title="click to copy">Render</span>
+          <span class="tag" onclick="copyText('CI/CD', this)" title="click to copy">CI/CD</span>
+          <span class="tag" onclick="copyText('GitHub Actions', this)" title="click to copy">GitHub Actions</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <div class="skill-group-label">
+          <span>Concepts</span>
+          <button class="copy-all-btn" onclick="copyText('Data Structures & Algorithms, OOP, System Design, Agile/Scrum, LLM API Integration', this)">copy all</button>
+        </div>
+        <div class="skill-tags">
+          <span class="tag" onclick="copyText('Data Structures & Algorithms', this)" title="click to copy">DSA</span>
+          <span class="tag" onclick="copyText('Object-Oriented Programming', this)" title="click to copy">OOP</span>
+          <span class="tag" onclick="copyText('System Design', this)" title="click to copy">System Design</span>
+          <span class="tag" onclick="copyText('Agile/Scrum', this)" title="click to copy">Agile/Scrum</span>
+          <span class="tag" onclick="copyText('LLM API Integration', this)" title="click to copy">LLM API Integration</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Skill summary for forms -->
+    <div class="card" style="margin-top:12px">
+      <div class="row">
+        <span class="row-label">Primary Skill</span>
+        <span class="row-value">Full Stack Web Development (React + Node.js)</span>
+        <button class="copy-btn" onclick="copyText('Full Stack Web Development (React + Node.js)', this)">copy</button>
+      </div>
+      <div class="row">
+        <span class="row-label">All Skills (CSV)</span>
+        <span class="row-value">React.js, Node.js, TypeScript, JavaScript, Express.js, MySQL, MongoDB, Next.js, Tailwind CSS, Git</span>
+        <button class="copy-btn" onclick="copyText('React.js, Node.js, TypeScript, JavaScript, Express.js, MySQL, MongoDB, Next.js, Tailwind CSS, Git', this)">copy</button>
+      </div>
+      <div class="row">
+        <span class="row-label">Years of Experience</span>
+        <span class="row-value">1–2 years (projects + internship)</span>
+        <button class="copy-btn" onclick="copyText('1-2 years', this)">copy</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ────────────────────────────── ACHIEVEMENTS ─── -->
+  <section class="section" id="achievements">
+    <div class="section-title">🏆 Achievements & Honors</div>
+
+    <div class="achievement">
+      <div class="ach-icon">⭐</div>
+      <div>
+        <div class="ach-title">CodeChef 4-Star (1830+ Rating)</div>
+        <div class="ach-desc">Top 5% globally · consistently ranked in Division 2 contest leaderboards across 20+ contests</div>
+      </div>
+      <button class="copy-btn" style="flex-shrink:0" onclick="copyText('CodeChef 4-Star (Rating 1830+) — Top 5% globally, ranked in Division 2 across 20+ contests', this)">copy</button>
+    </div>
+
+    <div class="achievement">
+      <div class="ach-icon">🥇</div>
+      <div>
+        <div class="ach-title">Optigo 2024 — Top 40 Nationally</div>
+        <div class="ach-desc">Ranked Top 40 among 1000+ participants · organized by Unstop & IIIT Bhopal</div>
+      </div>
+      <button class="copy-btn" style="flex-shrink:0" onclick="copyText('Optigo 2024 — Top 40 rank nationally among 1000+ participants, organized by Unstop & IIIT Bhopal', this)">copy</button>
+    </div>
+
+    <div class="achievement">
+      <div class="ach-icon">🧩</div>
+      <div>
+        <div class="ach-title">LeetCode — 300+ Problems Solved</div>
+        <div class="ach-desc">Focus: Dynamic Programming, Graphs, Binary Search · Easy / Medium / Hard</div>
+      </div>
+      <button class="copy-btn" style="flex-shrink:0" onclick="copyText('LeetCode — 300+ problems solved across Easy, Medium, and Hard — focus on DP, Graphs, Binary Search', this)">copy</button>
+    </div>
+
+    <div class="achievement">
+      <div class="ach-icon">🤖</div>
+      <div>
+        <div class="ach-title">Generative AI Certification</div>
+        <div class="ach-desc">LinkedIn Learning (2024) · prompt engineering, LLM architecture, RAG pipelines</div>
+      </div>
+      <button class="copy-btn" style="flex-shrink:0" onclick="copyText('Generative AI Certification — LinkedIn Learning (2024): prompt engineering, LLM architecture, RAG pipelines', this)">copy</button>
+    </div>
+
+    <div class="achievement">
+      <div class="ach-icon">📚</div>
+      <div>
+        <div class="ach-title">Published Author</div>
+        <div class="ach-desc">Amazon bestselling co-author · technical and educational content</div>
+      </div>
+      <button class="copy-btn" style="flex-shrink:0" onclick="copyText('Amazon bestselling co-author — published technical and educational content', this)">copy</button>
+    </div>
+
+    <div class="card" style="margin-top:12px">
+      <div class="row">
+        <span class="row-label">CP Rating</span>
+        <span class="row-value">1830+ (CodeChef)</span>
+        <button class="copy-btn" onclick="copyText('1830', this)">copy</button>
+      </div>
+      <div class="row">
+        <span class="row-label">LeetCode Count</span>
+        <span class="row-value">300+</span>
+        <button class="copy-btn" onclick="copyText('300+', this)">copy</button>
+      </div>
+      <div class="row">
+        <span class="row-label">Certifications</span>
+        <span class="row-value">Generative AI — LinkedIn Learning (2024)</span>
+        <button class="copy-btn" onclick="copyText('Generative AI — LinkedIn Learning (2024)', this)">copy</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ────────────────────────────── ESSAY ANSWERS ─── -->
+  <section class="section" id="essays">
+    <div class="section-title">✍️ Essay & Long-Answer Questions</div>
+    <p style="font-size:11px; color:var(--text3); margin-bottom:18px;">Click any question to expand. Click "copy answer" to grab the text. Customize company-specific answers inline.</p>
+
+    <!-- 1. Tell me about yourself -->
+    <div class="essay-card">
+      <div class="essay-header" onclick="toggleEssay(this)">
+        <span class="essay-q">Tell me about yourself / Brief introduction</span>
+        <span class="essay-tag personal">Personal</span>
+        <span class="essay-chevron">▾</span>
+      </div>
+      <div class="essay-body">
+        <div class="essay-text" id="essay-intro">I'm Yash Bhardwaj, a pre-final year B.Tech student in Electronics and Communication Engineering at IIIT Bhopal, graduating in June 2026. I'm a Full Stack Developer with hands-on production experience in React, Node.js, and TypeScript.
+
+I recently freelanced at MakeInBharat where I built 5+ production-ready frontend modules, cut page load time by 25% through Vite bundle optimizations, and eliminated 30% of redundant re-renders — all within a 2-month sprint cycle.
+
+Outside academics, I've built projects like an AI-powered code review tool (integrating Google Gemini API) and Playlist Watcher (a full-stack app that 3×'d database throughput). I'm a CodeChef 4-star rated competitive programmer with 300+ LeetCode problems solved, with focus on Dynamic Programming and Graphs.
+
+I'm passionate about shipping clean, scalable software that has measurable real-world impact.</div>
+        <div class="essay-actions">
+          <button class="essay-copy-btn" onclick="copyEssay('essay-intro')">copy answer</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Why SWE -->
+    <div class="essay-card">
+      <div class="essay-header" onclick="toggleEssay(this)">
+        <span class="essay-q">Why software engineering / Why this field?</span>
+        <span class="essay-tag personal">Personal</span>
+        <span class="essay-chevron">▾</span>
+      </div>
+      <div class="essay-body">
+        <div class="essay-text" id="essay-why-swe">Software engineering is the perfect intersection of logic, creativity, and real-world impact. What draws me to it is the ability to take an abstract problem and turn it into something that thousands of people use daily.
+
+During my freelance work at MakeInBharat, I experienced firsthand how a single performance optimization — reconfiguring Vite bundle splitting — improved Core Web Vitals scores for real users. That direct feedback loop between code and impact is something I find deeply motivating.
+
+Competitive programming has also sharpened how I think. Solving 300+ problems on LeetCode with focus on DP and Graphs has built the instinct to think systematically under constraints — a skill I apply directly to engineering problems.
+
+Ultimately, software lets me build tools that outlive me, and I find that remarkable.</div>
+        <div class="essay-actions">
+          <button class="essay-copy-btn" onclick="copyEssay('essay-why-swe')">copy answer</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. Greatest challenge in project -->
+    <div class="essay-card">
+      <div class="essay-header" onclick="toggleEssay(this)">
+        <span class="essay-q">Describe a challenge you faced while building a project</span>
+        <span class="essay-tag project">Project</span>
+        <span class="essay-chevron">▾</span>
+      </div>
+      <div class="essay-body">
+        <div class="essay-text" id="essay-challenge">One of the toughest challenges I faced was while building Playlist Watcher, a full-stack YouTube playlist management app.
+
+The core problem: YouTube Data API v3 has strict daily quota limits. My initial architecture made direct API calls on every user request — within hours of testing, I'd exhaust the quota. Combined with slow MySQL queries, the app became unusable at any meaningful load.
+
+I broke the problem into two parts:
+1. API Layer: I designed a server-side response cache using Express.js that cached YouTube responses and served repeat requests without hitting the API. This alone cut average API latency by 30% and fully eliminated quota overruns.
+2. Database Layer: I profiled slow queries and added targeted MySQL indexes on the most-hit columns. Combined with connection pooling, this boosted database throughput 3× and allowed the app to sustain 100+ concurrent users with 99%+ uptime — all on a free-tier cloud deployment.
+
+The key takeaway: I learned to profile before optimizing, and to treat API quota as a first-class constraint during architecture, not an afterthought.</div>
+        <div class="essay-actions">
+          <button class="essay-copy-btn" onclick="copyEssay('essay-challenge')">copy answer</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. Why this company - template -->
+    <div class="essay-card">
+      <div class="essay-header" onclick="toggleEssay(this)">
+        <span class="essay-q">Why do you want to join [Company]? / Why us?</span>
+        <span class="essay-tag company">Company</span>
+        <span class="essay-chevron">▾</span>
+      </div>
+      <div class="essay-body">
+        <div class="essay-text" id="essay-why-co">[COMPANY_NAME] stands out to me because of [SPECIFIC_REASON — product/mission/tech stack/culture].
+
+My background in full-stack development with React, Node.js, and TypeScript aligns directly with the kind of problems your [TEAM NAME] team is solving. I'm particularly drawn to [SPECIFIC PRODUCT / ENGINEERING CHALLENGE at company] — it's a technically interesting problem that sits at the intersection of performance engineering and user experience, which is exactly where my strongest work lives.
+
+The [internship/SDE-1] role feels like the right environment for me to contribute meaningfully from day one while continuing to grow as an engineer.
+
+---
+📝 FILL-IN GUIDE:
+• [SPECIFIC_REASON]: e.g. "your developer-first culture and commitment to open-source"
+• [TEAM NAME]: e.g. "Platform Engineering" / "Growth"
+• [SPECIFIC PRODUCT]: e.g. "your API gateway redesign" / "real-time dashboard feature"</div>
+        <div class="essay-actions">
+          <button class="essay-copy-btn" onclick="copyEssay('essay-why-co')">copy template</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. Greatest Strength -->
+    <div class="essay-card">
+      <div class="essay-header" onclick="toggleEssay(this)">
+        <span class="essay-q">What is your greatest strength?</span>
+        <span class="essay-tag hr">HR</span>
+        <span class="essay-chevron">▾</span>
+      </div>
+      <div class="essay-body">
+        <div class="essay-text" id="essay-strength">My greatest strength is translating complex technical problems into clean, measurable solutions quickly.
+
+At MakeInBharat, when the team needed frontend performance improvements, I didn't just fix surface-level issues — I profiled the bundle, identified non-critical routes loading eagerly, and restructured the Vite config to implement lazy loading. The result was a 25% reduction in page load time and improved LCP scores. That same instinct — diagnose first, then execute — shows up in how I approach every project.
+
+I also have strong fundamentals in DSA and algorithms from competitive programming, which lets me approach engineering problems with a mental model for efficiency from the start, rather than optimizing reactively.</div>
+        <div class="essay-actions">
+          <button class="essay-copy-btn" onclick="copyEssay('essay-strength')">copy answer</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6. Greatest Weakness -->
+    <div class="essay-card">
+      <div class="essay-header" onclick="toggleEssay(this)">
+        <span class="essay-q">What is your greatest weakness?</span>
+        <span class="essay-tag hr">HR</span>
+        <span class="essay-chevron">▾</span>
+      </div>
+      <div class="essay-body">
+        <div class="essay-text" id="essay-weakness">My biggest weakness used to be over-engineering — I'd spend extra time designing for scale before fully validating whether the core feature even worked correctly.
+
+I recognized this pattern during an early project and actively shifted to a "build, measure, iterate" mindset: ship a working MVP, observe real behavior, then optimize based on actual data. This change made me significantly faster without sacrificing code quality. Now I consciously time-box architectural decisions and move fast on initial builds, then refactor based on evidence.</div>
+        <div class="essay-actions">
+          <button class="essay-copy-btn" onclick="copyEssay('essay-weakness')">copy answer</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 7. 5-year plan -->
+    <div class="essay-card">
+      <div class="essay-header" onclick="toggleEssay(this)">
+        <span class="essay-q">Where do you see yourself in 5 years?</span>
+        <span class="essay-tag hr">HR</span>
+        <span class="essay-chevron">▾</span>
+      </div>
+      <div class="essay-body">
+        <div class="essay-text" id="essay-5yr">In 5 years, I see myself as a strong full-stack or backend engineer who has shipped features used by millions of users, with deep expertise in distributed systems and large-scale architecture.
+
+More immediately, I want to deepen my backend expertise — particularly around system design, database internals, and high-throughput APIs. I'd love to eventually grow into a technical lead role, mentoring junior engineers and contributing to major architectural decisions.
+
+But right now, my focus is on learning fast, shipping great work, and building the engineering intuition that only comes from solving hard problems in production environments.</div>
+        <div class="essay-actions">
+          <button class="essay-copy-btn" onclick="copyEssay('essay-5yr')">copy answer</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 8. What motivates you -->
+    <div class="essay-card">
+      <div class="essay-header" onclick="toggleEssay(this)">
+        <span class="essay-q">What motivates you / Why do you want this role?</span>
+        <span class="essay-tag hr">HR</span>
+        <span class="essay-chevron">▾</span>
+      </div>
+      <div class="essay-body">
+        <div class="essay-text" id="essay-motivation">I'm most motivated by seeing the direct, measurable impact of my work. When a performance optimization I wrote reduces real users' load times, or when a feature I built gets adopted — that's a deeply satisfying feedback loop.
+
+I'm also motivated by intellectual challenge. Competitive programming keeps my problem-solving sharp, and I genuinely enjoy the puzzle aspect of engineering: given these constraints, what's the most elegant solution?
+
+This role excites me because [FILL: specific product/team challenge]. The combination of meaningful product impact and interesting engineering problems is exactly what I look for.</div>
+        <div class="essay-actions">
+          <button class="essay-copy-btn" onclick="copyEssay('essay-motivation')">copy answer</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 9. Teamwork / Collaboration -->
+    <div class="essay-card">
+      <div class="essay-header" onclick="toggleEssay(this)">
+        <span class="essay-q">Describe a time you worked in a team / collaborated on a project</span>
+        <span class="essay-tag project">Project</span>
+        <span class="essay-chevron">▾</span>
+      </div>
+      <div class="essay-body">
+        <div class="essay-text" id="essay-teamwork">While building Sortify (an algorithm visualizer), I co-engineered the platform with a teammate. We divided responsibility cleanly — I focused on the TypeScript architecture (generics, type guards, animation scheduling) while my teammate handled routing and deployment automation via Vercel CI/CD.
+
+The key to making it work was upfront alignment on interfaces: we defined shared types and component contracts before writing any logic, which meant our independent work composed cleanly on the first integration attempt.
+
+Working in Agile sprints with GitHub PR previews for every change allowed us to catch issues early and iterate quickly without stepping on each other's work. The result was a zero-runtime-error production deployment with 60 FPS animations.</div>
+        <div class="essay-actions">
+          <button class="essay-copy-btn" onclick="copyEssay('essay-teamwork')">copy answer</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 10. Describe AI project -->
+    <div class="essay-card">
+      <div class="essay-header" onclick="toggleEssay(this)">
+        <span class="essay-q">Tell us about a project you're most proud of</span>
+        <span class="essay-tag project">Project</span>
+        <span class="essay-chevron">▾</span>
+      </div>
+      <div class="essay-body">
+        <div class="essay-text" id="essay-proud">The project I'm most proud of is my AI Code Reviewer — a tool that integrates Google Gemini API to deliver instant, structured feedback on code quality and security.
+
+What makes me proud isn't just the outcome, but the problem-solving along the way. Integrating an LLM into a production pipeline required me to think carefully about prompt engineering, response parsing, and security — malicious code or prompt injection in user input needed to be sanitized before reaching the LLM. I built a hardened Express.js middleware pipeline specifically for this.
+
+The result: a tool that cuts manual code review time by 40% and gives developers instant, actionable feedback with syntax-highlighted diffs. It taught me that building AI-powered products isn't just about calling an API — it's about designing the entire system robustly around it.</div>
+        <div class="essay-actions">
+          <button class="essay-copy-btn" onclick="copyEssay('essay-proud')">copy answer</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 11. Short bio for forms -->
+    <div class="essay-card">
+      <div class="essay-header" onclick="toggleEssay(this)">
+        <span class="essay-q">Short Bio / Professional Summary (2–3 lines)</span>
+        <span class="essay-tag personal">Personal</span>
+        <span class="essay-chevron">▾</span>
+      </div>
+      <div class="essay-body">
+        <div class="essay-text" id="essay-shortbio">Full Stack Developer (React, Node.js, TypeScript) with production experience delivering 25–40% performance improvements. B.Tech ECE @ IIIT Bhopal '26. CodeChef 4-star (1830+), 300+ LeetCode problems solved. Passionate about clean architecture, LLM integrations, and shipping things that scale.</div>
+        <div class="essay-actions">
+          <button class="essay-copy-btn" onclick="copyEssay('essay-shortbio')">copy answer</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ────────────────────────────── MANUAL FIELDS ─── -->
+  <section class="section" id="checklist">
+    <div class="section-title">📋 Fields to Fill Manually</div>
+    <p style="font-size:11px; color:var(--text3); margin-bottom:16px;">These fields vary by company or require real-time input. Don't forget them!</p>
+
+    <div class="checklist-item">
+      <div class="icon">📎</div>
+      <div class="text"><strong>Resume Upload</strong> — Always upload fresh from your Google Drive link above. Keep file named <code style="color:var(--accent)">Yash_Bhardwaj_Software_Engineer_Intern.pdf</code></div>
+    </div>
+    <div class="checklist-item">
+      <div class="icon">🎓</div>
+      <div class="text"><strong>CGPA</strong> — Add your CGPA in this file wherever you see the amber placeholder. Also update 10th/12th school names and passing years.</div>
+    </div>
+    <div class="checklist-item">
+      <div class="icon">💰</div>
+      <div class="text"><strong>Expected Stipend / CTC</strong> — Fill this based on the company (research on Glassdoor/AmbitionBox first). Typical SDE intern range: ₹30k–₹80k/month. SDE-1: ₹8–25 LPA.</div>
+    </div>
+    <div class="checklist-item">
+      <div class="icon">🏢</div>
+      <div class="text"><strong>"Why [Company]?" answer</strong> — Use the template above but fill in the company-specific part. Research their engineering blog, recent product launches, and team culture.</div>
+    </div>
+    <div class="checklist-item">
+      <div class="icon">🔒</div>
+      <div class="text"><strong>Cover Letter</strong> — Customize per role. Use the "tell me about yourself" answer as a base, then add the "Why us?" section at the end.</div>
+    </div>
+    <div class="checklist-item">
+      <div class="icon">📅</div>
+      <div class="text"><strong>Joining Date</strong> — For internships: can start immediately or after exams. For SDE-1 post-graduation: June/July 2026.</div>
+    </div>
+    <div class="checklist-item">
+      <div class="icon">👤</div>
+      <div class="text"><strong>Gender / Pronouns</strong> — Fill as applicable. Most forms offer: Male / Female / Non-binary / Prefer not to say.</div>
+    </div>
+    <div class="checklist-item">
+      <div class="icon">⚡</div>
+      <div class="text"><strong>Diversity / EEO questions</strong> — Optional on most platforms. Answer as per your preference.</div>
+    </div>
+    <div class="checklist-item">
+      <div class="icon">🔗</div>
+      <div class="text"><strong>LeetCode profile URL</strong> — Add this once available. Also consider adding a Topmate / Naukri profile.</div>
+    </div>
+    <div class="checklist-item">
+      <div class="icon">📸</div>
+      <div class="text"><strong>Profile Photo</strong> — Some Indian portals (Naukri, Internshala) require one. Keep a professional headshot ready.</div>
+    </div>
+    <div class="checklist-item">
+      <div class="icon">🎯</div>
+      <div class="text"><strong>Skill self-rating</strong> — If asked to rate 1–5 or beginner/intermediate/expert: React (Expert), Node.js (Expert), TypeScript (Advanced), MySQL (Advanced), MongoDB (Intermediate).</div>
+    </div>
+    <div class="checklist-item">
+      <div class="icon">🏫</div>
+      <div class="text"><strong>School names for 10th & 12th</strong> — Add them to this file wherever you see amber placeholders. Also add board passing years.</div>
+    </div>
+    <div class="checklist-item">
+      <div class="icon">📝</div>
+      <div class="text"><strong>OTP / Email verification steps</strong> — Most portals send OTPs during signup. Keep your email open.</div>
+    </div>
+  </section>
+
+</main>
+</div>
+
+<script>
+// ── Age calculator
+(function() {
+  const dob = new Date('2004-03-24');
+  const today = new Date();
+  let age = today.getFullYear() - dob.getFullYear();
+  const m = today.getMonth() - dob.getMonth();
+  if (m < 0 || (m === 0 && today.getDate() < dob.getDate())) age--;
+  document.getElementById('ageDisplay').textContent = age + ' years';
+  document.getElementById('ageCopyBtn').onclick = () => copyText(age.toString(), document.getElementById('ageCopyBtn'));
+})();
+
+// ── Toast
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = '✓ ' + (msg || 'Copied to clipboard');
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2000);
+}
+
+// ── Copy text
+function copyText(text, btn) {
+  navigator.clipboard.writeText(text).then(() => {
+    showToast('Copied: ' + text.substring(0, 40) + (text.length > 40 ? '…' : ''));
+    if (btn) {
+      const orig = btn.textContent;
+      btn.textContent = '✓';
+      btn.classList.add('copied');
+      setTimeout(() => { btn.textContent = orig; btn.classList.remove('copied'); }, 1500);
+    }
+  }).catch(() => {
+    // Fallback
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select(); document.execCommand('copy');
+    document.body.removeChild(ta);
+    showToast('Copied!');
+  });
+}
+
+// ── Essay toggle
+function toggleEssay(header) {
+  const card = header.parentElement;
+  card.classList.toggle('open');
+}
+
+// ── Essay copy
+function copyEssay(id) {
+  const el = document.getElementById(id);
+  if (el) copyText(el.textContent.trim());
+}
+
+// ── Search
+function handleSearch(query) {
+  const q = query.toLowerCase().trim();
+  if (!q) {
+    document.querySelectorAll('.section').forEach(s => s.style.display = '');
+    return;
+  }
+  document.querySelectorAll('.section').forEach(s => {
+    const text = s.textContent.toLowerCase();
+    s.style.display = text.includes(q) ? '' : 'none';
+  });
+}
+
+// ── Active nav highlight on scroll
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-link');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => {
+    if (window.scrollY >= s.offsetTop - 120) current = s.id;
+  });
+  navLinks.forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+  });
+}, { passive: true });
+</script>
+</body>
+</html>
